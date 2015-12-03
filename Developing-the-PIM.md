@@ -97,7 +97,27 @@ Highlights / considerations:
 * The `UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");`. It says: whenever the resource of the second argument is requested, blend it with what is returned from the first." [Confirm: app team]
 
 #### Creating AppName / launchpad icon
-TODO
+* Find a suitable icon file. Put it `wwwroot\PIM`.
+* In the same folder, create an `AppIconPartial.html` file:
+
+```html
+<template>
+   <img src="/PIM/Products.jpg"  style="width: 100%; height: 100%" />
+</template>
+```
+
+* Create a `ViewModels` folder.
+* Create a new file `AppName.json` in `ViewModels`:
+
+```json
+{
+  "Html": "/PIM/AppIconPage.html",
+
+  "Name": "PIM",
+  "Description": "Simple Product Information Management application",
+  "Url": "PIM"
+}
+```
 
 Highlights / considerations:
 * What service does this step mainly provide? How does it differ from menu? Is it mandatory? Why AppName and then "Launchpad" icon? We can improve here.
