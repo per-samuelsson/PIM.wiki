@@ -89,4 +89,9 @@ namespace PIM {
 ```
 
 * Run the application (e.g `F5 Start Debugging`)
-* Refresh `localhost:8080\launcher`. The should now be a **PIM** menu to the left.
+* Refresh `localhost:8080\launcher`. The is now be a **PIM** menu item to the left.
+
+Highlights / considerations:
+* The `<a href="/pim">` link will invoke `localhost:8080/pim`. Thats where we'll eventually support our application.
+* The reason for a `wwwroot\PIM` pattern (and not only store in `wwwroot`): we consider that more applications can come along. This pattern uniquly identify "our" resources. [Confirm: app team]
+* The `UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");`. It says: whenever the resource of the second argument is requested, blend it with what is returned from the first." [Confirm: app team]
