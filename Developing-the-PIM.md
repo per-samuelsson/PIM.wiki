@@ -60,8 +60,8 @@ We'll take a different approach to InvoiceDemo. We'll illustrate another way to 
 ```html
 <template>
     <li>
-        <a href="/PIM/menu">
-            <i class="glyphicon glyphicon-usd"></i>
+        <a href="/pim">
+            <i class="glyphicon glyphicon-tags"></i>
             <span>PIM</span>
         </a>
     </li>
@@ -78,7 +78,7 @@ namespace PIM {
     class Program {
         static void Main() {
             Handle.GET("/PIM/menu", () => {
-                return new Page() { Html = "/PIM/AppMenuPartial.html" };
+                return new Page() { Html = "/AppMenuPartial.html" };
             });
 
             UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");
