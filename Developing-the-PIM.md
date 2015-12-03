@@ -97,27 +97,56 @@ Highlights / considerations:
 * The `UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");`. It says: whenever the resource of the second argument is requested, blend it with what is returned from the first." [Confirm: app team]
 
 #### Creating AppName / launchpad icon
-* Find a suitable icon file. Put it `wwwroot\PIM`.
+* Find a suitable icon file. Put it `wwwroot\PIM`. I'm using `Products.jpg` here.
 * In the same folder, create an `AppIconPartial.html` file:
 
 ```html
 <template>
-   <img src="/PIM/Products.jpg"  style="width: 100%; height: 100%" />
+    <img src="/PIM/Products.jpg" style="width: 100%; height: 100%" />
 </template>
 ```
 
 * Create a `ViewModels` folder.
-* Create a new file `AppName.json` in `ViewModels`:
+* Create a new file `AppNamePartial.json` in `ViewModels`:
 
 ```json
 {
-  "Html": "/PIM/AppIconPage.html",
+  "html": "/PIM/AppIconPartial.html",
 
-  "Name": "PIM",
-  "Description": "Simple Product Information Management application",
-  "Url": "PIM"
+  "name": "PIM",
+  "description": "Simple Product Information Management application",
+  "url": "pim"
 }
 ```
 
+* Update `Program.cs` to reflect this:
+
+```C#
+using System;
+using Starcounter;
+
+namespace PIM {
+    class Program {
+        static void Main() {
+            Handle.GET("/PIM/menu", () => {
+                return new Page() { Html = "/PIM/AppMenuPartial.html" };
+            });
+
+            UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");
+
+            Handle.GET("/PIM/app-name", () => {
+                return new AppNamePartial();
+            });
+
+            UriMapping.Map("/PIM/app-name", UriMapping.MappingUriPrefix + "/app-name");
+        }
+    }
+}
+```
+
+* Run the application (e.g `F5 Start Debugging`)
+* Refresh `localhost:8080\launcher`. The is now be an icon representing your application.
+
 Highlights / considerations:
 * What service does this step mainly provide? How does it differ from menu? Is it mandatory? Why AppName and then "Launchpad" icon? We can improve here.
+* **NOTE**: Property names in `AppNamePartial.json` is **case-sensitive** and must be **lowercase**. Otherwise, your app doesnt show in the launchpad. Issue raised here: https://github.com/StarcounterSamples/Launcher/issues/172
