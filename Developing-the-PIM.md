@@ -53,9 +53,10 @@ We'll take a different approach to InvoiceDemo. We'll illustrate another way to 
     * Run \Launcher\Run.bat
 * View the launcher running at `localhost:8080\launcher`
 
-#### Add our application to menu
+#### Add our application to the menu
 * Create a project folder `wwwroot`
-* Inside that folder, create a new HTML file `AppMenuPartial.html`
+* Create a project folder inside `wwwroot` named `PIM`
+* Inside `wwwroot\PIM`, create a new HTML file `AppMenuPartial.html`
 
 ```html
 <template>
@@ -78,7 +79,7 @@ namespace PIM {
     class Program {
         static void Main() {
             Handle.GET("/PIM/menu", () => {
-                return new Page() { Html = "/AppMenuPartial.html" };
+                return new Page() { Html = "/PIM/AppMenuPartial.html" };
             });
 
             UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");
@@ -86,3 +87,6 @@ namespace PIM {
     }
 }
 ```
+
+* Run the application (e.g `F5 Start Debugging`)
+* Refresh `localhost:8080\launcher`. The should now be a **PIM** menu to the left.
