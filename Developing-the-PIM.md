@@ -25,7 +25,7 @@ Just some rough inital ideas of what should be possible to do.
 * Single project (Starcounter application, PIM.exe)
 * Focus on running in the launcher (postponing standalone)
 
-#### Initial efforts
+### Initial efforts
 We'll take a different approach to InvoiceDemo. We'll illustrate another way to get the application up and running.
 
 * We'll build and run the default Launcher ourselves
@@ -38,3 +38,51 @@ We'll take a different approach to InvoiceDemo. We'll illustrate another way to 
     * Creating menu item
     * Responding to search
     * More?
+
+### Initial efforts: implementation
+
+#### Cloning, building and running the default launcher
+* git clone https://github.com/StarcounterSamples/Launcher.git
+* With Visual Studio
+    * Open \Launcher.sln in VS 2015.
+    * Debug | **Start Without Debugging** (Ctrl + F5)
+    * Close VS
+* Or from the command line
+    * Make sure `msbuild` is in the path (e.g. open Developer Command Prompt)
+    * Run \Launcher\build.bat
+    * Run \Launcher\Run.bat
+* View the launcher running at `localhost:8080\launcher`
+
+#### Add our application to menu
+* Create a project folder `wwwroot`
+* Inside that folder, create a new HTML file `AppMenuPartial.html`
+
+```html
+<template>
+    <li>
+        <a href="/PIM/menu">
+            <i class="glyphicon glyphicon-usd"></i>
+            <span>PIM</span>
+        </a>
+    </li>
+</template>
+```
+
+* In `Program.cs`
+
+```C#
+using System;
+using Starcounter;
+
+namespace PIM {
+    class Program {
+        static void Main() {
+            Handle.GET("/PIM/menu", () => {
+                return new Page() { Html = "/PIM/AppMenuPartial.html" };
+            });
+
+            UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");
+        }
+    }
+}
+```
