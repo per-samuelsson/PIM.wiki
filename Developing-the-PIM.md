@@ -19,3 +19,8 @@ Just some rough inital ideas of what should be possible to do.
 * Compound products / groups
     * Create new
     * See ingoing
+
+#### Inital infrastructure
+
+* Single project (Starcounter application, PIM.exe)
+* Focus on running in the launcher (postponing standalone)
