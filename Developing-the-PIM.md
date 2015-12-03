@@ -95,6 +95,7 @@ Highlights / considerations:
 * The `<a href="/pim">` link will invoke `localhost:8080/pim`. Thats where we'll eventually support our application.
 * The reason for a `wwwroot\PIM` pattern (and not only store in `wwwroot`): we consider that more applications can come along. This pattern uniquly identify "our" resources. [Confirm: app team]
 * The `UriMapping.Map("/PIM/menu", UriMapping.MappingUriPrefix + "/menu");`. It says: whenever the resource of the second argument is requested, blend it with what is returned from the first." [Confirm: app team]
+* Heres [the commit](https://github.com/per-samuelsson/PIM/commit/80c202c1ef17c428e28f57296423ee5265698431) implementing this step.
 
 #### Creating AppName / launchpad icon
 * Find a suitable icon file. Put it `wwwroot\PIM`. I'm using `Products.jpg` here.
@@ -150,3 +151,4 @@ namespace PIM {
 Highlights / considerations:
 * What service does this step mainly provide? How does it differ from menu? Is it mandatory? Why AppName and then "Launchpad" icon? We can improve here.
 * **NOTE**: Property names in `AppNamePartial.json` is **case-sensitive** and must be **lowercase**. Otherwise, your app doesnt show in the launchpad. Issue raised here: https://github.com/StarcounterSamples/Launcher/issues/172
+* Heres [the commit](https://github.com/per-samuelsson/PIM/commit/8a69b8f5ee3168aa515a04030d7cfaf9c7c0bc01) implementing this step.
