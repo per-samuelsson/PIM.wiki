@@ -152,3 +152,16 @@ Highlights / considerations:
 * What service does this step mainly provide? How does it differ from menu? Is it mandatory? Why AppName and then "Launchpad" icon? We can improve here.
 * **NOTE**: Property names in `AppNamePartial.json` is **case-sensitive** and must be **lowercase**. Otherwise, your app doesnt show in the launchpad. Issue raised here: https://github.com/StarcounterSamples/Launcher/issues/172
 * Heres [the commit](https://github.com/per-samuelsson/PIM/commit/8a69b8f5ee3168aa515a04030d7cfaf9c7c0bc01) implementing this step.
+
+### Introducing Product Types
+At the heart of the PIM is the *product type*. In this next section, we'll introduce that in the model, the view and the viewmodel.
+
+* Introduce the View and ViewModel basics
+* Introduce the data model and bind the view model to it
+
+### Introducing Product Types: the view and viewmodel
+
+To be written.
+
+Highlights / considerations:
+* Heres [the commit](https://github.com/per-samuelsson/PIM/commit/b205ef37a0bc9e79c43360056095e5cee3090d74) implementing this step.
