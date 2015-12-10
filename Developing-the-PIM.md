@@ -156,8 +156,15 @@ Highlights / considerations:
 ### Introducing Product Types
 At the heart of the PIM is the *product type*. In this next section, we'll introduce that in the model, the view and the viewmodel.
 
-* Introduce the View and ViewModel basics
-* Introduce the data model and bind the view model to it
+* Introduce the data model 
+* Introduce the View and ViewModel basics and bind the model to it
+
+### Introducing Product Types: the (database) model
+
+* Introduce the class `ProductType`
+
+Highlights / considerations:
+* Heres [the commit](https://github.com/per-samuelsson/PIM/commit/b0d4726e4704199e89c2b51ff9733b657945b70a) implementing this step.
 
 ### Introducing Product Types: the view and viewmodel
 
